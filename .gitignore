@@ -216,3 +216,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Датасеты кейса «Кэшбэки» (см. README) — качаются отдельно, в git не хранятся
+data/
+
+# На случай, если файлы положат мимо data/
+cb.csv
+validate.csv
+dano.csv
+dano.xlsx
+Data.zip
+validate_data.zip
+
+# Артефакты предобработки
+dano_preprocessed.csv
+dano_unique_offers.csv
+cb_preprocessed.csv
+cb_category_mapping.json
