@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)https://cases.pages.prodcontest.com/criteria/ -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Критерии командного этапа</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --canvas: #00402e;
+        --surface: #003727;
+        --surface-soft: #124d3d;
+        --surface-strong: #003224;
+        --text: #ffffff;
+        --text-muted: #b2c6c0;
+        --border: #245b4b;
+        --accent: #ffdd2d;
+        --accent-strong: #fff705;
+        --accent-soft: rgb(255 221 45 / 18%);
+        --accent-ink: #2e2a17;
+        --danger: #ff8562;
+        --danger-soft: rgb(255 133 98 / 14%);
+        --shadow: 0 10px 24px rgb(0 0 0 / 24%);
+        --sans: "Inter", "Segoe UI", "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+        --serif: "Inter", "Segoe UI", "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+        --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100%;
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--text);
+        background: var(--canvas);
+        line-height: 1.55;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          radial-gradient(1000px 520px at 84% -160px, rgb(255 221 45 / 11%), transparent 70%),
+          radial-gradient(780px 520px at -14% 22%, rgb(0 45 32 / 46%), transparent 74%),
+          linear-gradient(180deg, #00402e 0%, #003727 62%, #003324 100%);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.24;
+        background-image: radial-gradient(circle at center, #ffffff 1px, transparent 1.2px);
+        background-size: 24px 24px;
+        mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 84%, transparent 100%);
+      }
+
+      a,
+      code,
+      pre {
+        color: inherit;
+      }
+
+      code,
+      pre {
+        font-family: var(--mono);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--border);
+        background: rgb(0 51 36 / 92%);
+        backdrop-filter: blur(8px);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+      }
+
+      .site-header::after {
+        content: "";
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: -1px;
+        height: 2px;
+        background:
+          linear-gradient(
+            90deg,
+            transparent 0%,
+            var(--accent) 18%,
+            var(--accent-strong) 50%,
+            var(--accent) 82%,
+            transparent 100%
+          );
+      }
+
+      .site-header__inner {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 14px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .site-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .site-logo {
+        width: min(180px, 32vw);
+        height: auto;
+        display: block;
+        opacity: 0.95;
+      }
+
+      .site-brand__meta {
+        min-width: 0;
+      }
+
+      .site-brand__eyebrow {
+        color: var(--text-muted);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .site-brand__title {
+        margin-top: 4px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .site-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        text-decoration: none;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .site-link:hover {
+        border-color: #75988e;
+        background: var(--surface-soft);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .page {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 24px 0 72px;
+        position: relative;
+      }
+
+      .hero,
+      .panel,
+      .role-card {
+        background: rgb(0 51 36 / 78%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .hero {
+        padding: 32px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -40px;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgb(255 221 45 / 12%), transparent 72%);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 700;
+        line-height: 1.08;
+      }
+
+      h1 {
+        margin-top: 18px;
+        font-size: clamp(38px, 6vw, 66px);
+        max-width: 12ch;
+      }
+
+      .hero-lead {
+        margin: 18px 0 0;
+        max-width: 66ch;
+        font-size: 19px;
+        line-height: 1.65;
+        color: var(--text-muted);
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .meta-card,
+      .info-card,
+      .weight-card,
+      .principle,
+      .block {
+        padding: 18px;
+        background: linear-gradient(180deg, rgb(18 77 61 / 82%) 0%, rgb(0 50 36 / 86%) 100%);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+
+      .meta-card strong,
+      .weight-card strong {
+        display: block;
+        color: var(--accent-strong);
+        font-size: 30px;
+        font-weight: 800;
+      }
+
+      .meta-card span,
+      .info-card p,
+      .weight-card p,
+      .principle p,
+      .role-card p,
+      .block p,
+      .section-head p,
+      .track-status,
+      li,
+      .footer-note {
+        color: var(--text-muted);
+      }
+
+      .meta-card span {
+        display: block;
+        margin-top: 8px;
+      }
+
+      .quick-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0 28px;
+      }
+
+      .quick-nav a,
+      .track-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        text-decoration: none;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 650;
+        transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+      }
+
+      .quick-nav a:hover,
+      .track-button:hover {
+        border-color: #75988e;
+        background: var(--surface-soft);
+        transform: translateY(-1px);
+      }
+
+      section {
+        margin-top: 22px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .section-head p {
+        margin: 0;
+        max-width: 62ch;
+        line-height: 1.6;
+      }
+
+      .panel {
+        padding: 28px;
+      }
+
+      .cards-3,
+      .cards-5,
+      .weights,
+      .roles {
+        display: grid;
+        gap: 16px;
+      }
+
+      .cards-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cards-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .info-card h3,
+      .weight-card h3,
+      .principle h3,
+      .block h4 {
+        font-size: 22px;
+      }
+
+      .weight-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .weight-card::before {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      }
+
+      .note-line {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: var(--danger-soft);
+        border: 1px solid rgb(255 133 98 / 24%);
+        color: #ffd4c8;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .roles-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .track-picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .track-button {
+        cursor: pointer;
+      }
+
+      .track-button.is-active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        box-shadow: inset 0 0 0 1px rgb(255 247 5 / 26%);
+        color: var(--text);
+      }
+
+      .export-button {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 650;
+        transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+      }
+
+      .export-button:hover {
+        border-color: #75988e;
+        background: var(--surface-soft);
+        transform: translateY(-1px);
+      }
+
+      .roles {
+        grid-template-columns: 1fr;
+      }
+
+      .role-card {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .role-card.is-recommended {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px rgb(255 247 5 / 18%), var(--shadow);
+      }
+
+      .role-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .role-top {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .role-top p {
+        margin: 10px 0 0;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+
+      .badge.required {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .badge.track {
+        background: rgb(255 255 255 / 8%);
+        color: var(--text-muted);
+      }
+
+      .badge.focus {
+        background: var(--danger-soft);
+        color: #ffd0c3;
+      }
+
+      .role-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .block h4 {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: baseline;
+      }
+
+      .block-weight {
+        color: var(--accent-strong);
+        font-size: 14px;
+        font-family: var(--sans);
+      }
+
+      .criteria-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .criterion {
+        padding: 16px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: rgb(0 45 32 / 46%);
+      }
+
+      .criterion-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .criterion-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.35;
+      }
+
+      .criterion-points {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .criterion-desc {
+        margin: 10px 0 0;
+        color: var(--text-muted);
+      }
+
+      .anchors {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .anchor {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgb(255 255 255 / 8%);
+        background: rgb(255 255 255 / 4%);
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .anchor strong {
+        flex: 0 0 48px;
+        display: inline-block;
+        color: var(--accent-strong);
+        text-align: right;
+      }
+
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-top: 8px;
+        line-height: 1.5;
+      }
+
+      .footer-note {
+        margin-top: 24px;
+        padding: 18px 20px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgb(0 50 36 / 88%) 0%, rgb(0 45 32 / 76%) 100%);
+        border: 1px solid var(--border);
+        line-height: 1.6;
+      }
+
+      .footer-note strong {
+        color: var(--text);
+      }
+
+      @media (max-width: 1100px) {
+        .cards-5 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .roles {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .site-header__inner,
+        .hero-meta,
+        .cards-3,
+        .principles,
+        .role-grid,
+        .cards-5 {
+          grid-template-columns: 1fr;
+        }
+
+        .site-header__inner {
+          display: grid;
+          width: min(100vw - 20px, 1180px);
+          padding: 12px 0;
+        }
+
+        .site-link {
+          justify-content: center;
+        }
+
+        .hero,
+        .panel,
+        .role-card {
+          padding: 22px;
+        }
+
+        .page {
+          width: min(100vw - 20px, 1180px);
+          padding-top: 12px;
+        }
+
+        .section-head {
+          flex-direction: column;
+          align-items: start;
+        }
+      }
+    </style>
+  <style id="uw-video-styles">
+      video.uw-v-o6qlogh {
+        transform-origin: center center !important;
+        transform: var(--uw-transform) !important;
+      }
+    </style><style id="uw-global-css">.extraClassAspect { transform-origin: center center; will-change: transform; } .extraClassCrop { transform-origin: center center; will-change: transform; }</style></head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="site-brand">
+          <img class="site-logo" src="./Критерии командного этапа_files/prod-logo.svg" alt="PROD">
+          <div class="site-brand__meta">
+            <div class="site-brand__eyebrow">Командный этап</div>
+            <div class="site-brand__title">Критерии для участников</div>
+          </div>
+        </div>
+        <a class="site-link" href="https://cases.pages.prodcontest.com/criteria/#roles">Роли и критерии</a>
+      </div>
+    </header>
+    <main class="page">
+      <header class="hero" id="top">
+        <div class="eyebrow">Командный этап 2026</div>
+        <h1>Критерии для участников</h1>
+        <p class="hero-lead">
+          Здесь собраны роли, блоки оценки и критерии, по которым жюри смотрит на собранность решения.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-card">
+            <strong>15 минут</strong>
+            <span><code>5 минут</code> на презентацию кейса и <code>10 минут</code> на вопросы жюри.</span>
+          </div>
+          <div class="meta-card">
+            <strong>Выбор треков</strong>
+            <span>Есть три трека: <code>Frontend</code>, <code>Mobile</code> и <code>ML</code>. Команда выбирает любые два.</span>
+          </div>
+          <div class="meta-card">
+            <strong>0% / 50% / 100%</strong>
+            <span>На странице якоря критериев показаны как <code>0%</code>, <code>50%</code> и <code>100%</code> для слабого, рабочего и очень сильного уровня.</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="quick-nav" aria-label="Быстрая навигация">
+        <a href="https://cases.pages.prodcontest.com/criteria/#rules">Роли и треки</a>
+        <a href="https://cases.pages.prodcontest.com/criteria/#weights">Вес блоков</a>
+        <a href="https://cases.pages.prodcontest.com/criteria/#principles">Как смотреть критерии</a>
+        <a href="https://cases.pages.prodcontest.com/criteria/#roles">Роли и критерии</a>
+      </nav>
+
+      <section id="rules">
+        <div class="section-head">
+          <div>
+            <h2>Роли и треки</h2>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="cards-3">
+            <article class="info-card">
+              <h3>Обязательно</h3>
+              <p><code>Product</code> и <code>Backend</code> участвуют всегда и оцениваются у каждой команды.</p>
+            </article>
+            <article class="info-card">
+              <h3>По выбору</h3>
+              <p>Из трёх треков <code>Frontend</code>, <code>Mobile</code> и <code>ML</code> команда выбирает два.</p>
+            </article>
+            <article class="info-card">
+              <h3>Главный сценарий</h3>
+              <p>Жюри смотрит прежде всего на критический путь: минимальный рабочий сценарий, в котором решение уже даёт результат.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="weights">
+        <div class="section-head">
+          <div>
+            <h2>Вес блоков</h2>
+          </div>
+          <p>
+            Сначала решение оценивается по пяти общим блокам.
+            Внутри каждого блока у ролей есть свои критерии и распределение баллов.
+          </p>
+        </div>
+        <div class="weights cards-5">
+          <article class="weight-card">
+            <h3>Разработка</h3>
+            <strong>45 б.</strong>
+            <p>Насколько решение собрано и работает по основному сценарию.</p>
+          </article>
+          <article class="weight-card">
+            <h3>Тестирование</h3>
+            <strong>20 б.</strong>
+            <p>Как команда проверяет сценарий, ошибки, ограничения и пограничные случаи.</p>
+          </article>
+          <article class="weight-card">
+            <h3>Эксплуатация</h3>
+            <strong>10 б.</strong>
+            <p>Как команда понимает деградацию, диагностику и устойчивость решения.</p>
+          </article>
+          <article class="weight-card">
+            <h3>Системная интеграция</h3>
+            <strong>15 б.</strong>
+            <p>Насколько решение собрано как единая система, а не как набор отдельных частей.</p>
+          </article>
+          <article class="weight-card">
+            <h3>Осознанность</h3>
+            <strong>10 б.</strong>
+            <p>Насколько команда понимает свои компромиссы и ограничения.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="principles">
+        <div class="section-head">
+          <div>
+            <h2>Как читать критерии</h2>
+          </div>
+          <p>
+            Смотрите на критерии как на способ проверить, насколько собранно выглядит решение.
+            Для жюри важны не отдельные слова, а рабочий сценарий, проверка и понятная инженерная логика.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="principles">
+            <article class="principle">
+              <h3>1. Сначала сценарий</h3>
+              <p>Жюри должно увидеть, что критический путь собран и проходит не только на словах, но и в решении.</p>
+            </article>
+            <article class="principle">
+              <h3>2. Потом проверка</h3>
+              <p>Важно не только показать, что всё работает, но и объяснить, как вы проверяли ошибки, ограничения и пограничные случаи.</p>
+            </article>
+            <article class="principle">
+              <h3>3. Потом устойчивость</h3>
+              <p>Даже в коротком формате команда должна понимать, как увидеть деградацию, сбой или рассогласование состояния.</p>
+            </article>
+            <article class="principle">
+              <h3>4. Затем компромиссы</h3>
+              <p>Важно понимать, почему решение собрано именно так и какие ограничения команда приняла.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="roles">
+        <div class="section-head">
+          <div>
+            <h2>Роли и критерии</h2>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="roles-toolbar">
+            <div class="track-picker" aria-label="Выбор роли для просмотра">
+              <button class="track-button is-active" type="button" data-view="all" aria-pressed="true">Все</button>
+              <button class="track-button" type="button" data-view="product" aria-pressed="false">Product</button>
+              <button class="track-button" type="button" data-view="backend" aria-pressed="false">Backend</button>
+              <button class="track-button" type="button" data-view="frontend" aria-pressed="false">Frontend</button>
+              <button class="track-button" type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+              <button class="track-button" type="button" data-view="ml" aria-pressed="false">ML</button>
+            </div>
+            <div class="toolbar-actions">
+              <div class="track-status" id="track-status">Показаны все роли.</div>
+              <button class="export-button" id="export-json" type="button">Скачать JSON</button>
+            </div>
+          </div>
+
+          <div class="roles">
+            <article class="role-card is-recommended" data-role="product">
+              <div class="role-top">
+                <div>
+                  <h3>Product</h3>
+                  <p>Обязательная роль. Проверяет, сохраняется ли главный сценарий и ценность решения после сборки системы.</p>
+                </div>
+                <div class="badges">
+                  <span class="badge required">обязательная роль</span>
+                </div>
+              </div>
+              <div class="role-grid">
+                <section class="block">
+                  <h4>Разработка <span class="block-weight">45 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Ценность и завершённость CJM и выполняемых сценариев</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">По реально собранному маршруту должно быть понятно, какую главную ценность команда даёт пользователю или системе.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> По решению нельзя понять, в чём состоит главный сценарий и какую ценность он даёт.</div>
+                        <div class="anchor"><strong>50%</strong> Критический путь собран, проходит целиком и даёт понятный результат.</div>
+                        <div class="anchor"><strong>100%</strong> Критический путь собран точно и убедительно, без размывания второстепенными ветками.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Границы MVP и приоритезация фичей</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна ясно показать, что вошло в первую версию, а что сознательно оставлено за её пределами.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Объём решения выглядит случайным: непонятно, что обязательно, а что добавлено без приоритета.</div>
+                        <div class="anchor"><strong>50%</strong> Границы первой версии понятны, и этого объёма достаточно для основного сценария.</div>
+                        <div class="anchor"><strong>100%</strong> Объём решения приоритизирован очень точно: включено только то, что поддерживает и улучшает главную ценность.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Приоритет базового сценария над второстепенными и дополнительными функциями</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Ядро решения должно оставаться главным, а дополнительные функции не должны перетягивать внимание и ресурсы.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Основная ценность теряется среди дополнительных функций и демонстрационных надстроек.</div>
+                        <div class="anchor"><strong>50%</strong> Основной сценарий явно важнее второстепенных функций и не распадается из-за лишнего объёма.</div>
+                        <div class="anchor"><strong>100%</strong> Вся структура решения подчёркивает основной сценарий, а дополнительные функции строго подчинены ему.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Тестирование <span class="block-weight">20 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Критерий успеха и проверяемые признаки результата</div>
+                        <span class="criterion-points">7 б.</span>
+                      </div>
+                      <p class="criterion-desc">Должно быть понятно, по каким признакам можно судить, что сценарий действительно даёт ожидаемый и качественный результат.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Команда не может показать, по каким признакам сценарий считается успешным.</div>
+                        <div class="anchor"><strong>50%</strong> Есть понятные качественные признаки результата, которые можно проверить на защите.</div>
+                        <div class="anchor"><strong>100%</strong> Признаки результата абсолютно ясны, проверяемы и напрямую связаны с целью сценария.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Проверка критичных мест сценария</div>
+                        <span class="criterion-points">7 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна показать, что нашла и проверила самые важные точки, где решение чаще всего теряет смысл или ломает пользовательский опыт.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Проверяется только успешный сценарий, уязвимые места не разобраны.</div>
+                        <div class="anchor"><strong>50%</strong> Проверены ключевые точки, в которых сценарий чаще всего теряет смысл или распадается.</div>
+                        <div class="anchor"><strong>100%</strong> Критичные места сценария проверены последовательно и исчерпывающе. Команда может показать, как убеждалась в их работоспособности.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Пограничные сценарии использования</div>
+                        <span class="criterion-points">6 б.</span>
+                      </div>
+                      <p class="criterion-desc">Важно понимать, где решение ещё применимо, а где уже перестаёт быть полезным или понятным.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Непонятно, где решение ещё применимо, а где уже перестаёт быть полезным.</div>
+                        <div class="anchor"><strong>50%</strong> Команда понимает основные пограничные случаи и может объяснить поведение решения в них.</div>
+                        <div class="anchor"><strong>100%</strong> Границы применимости описаны ясно, а пограничные случаи не разрушают понимание пользы решения.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Эксплуатация <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Признаки ухудшения сценария</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна понимать, как заметить, что сценарий формально жив, но уже теряет полезность.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Команда не понимает, как заметить, что сценарий уже теряет полезность.</div>
+                        <div class="anchor"><strong>50%</strong> Команда может назвать признаки, по которым видно ухудшение сценария.</div>
+                        <div class="anchor"><strong>100%</strong> Признаки ухудшения заданы ясно и позволяют вовремя заметить потерю смысла ещё до полного отказа.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Осознанность <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Продуктовое понимание ценности своего продутка</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна понимать, зачем она реализовала именно этот продукт. Понимает, какую пользу приносит своим продуктом. Знает как и куда стоит развивать продукт на горизонте Х лет </p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Команда выбрала решение, как самое легкое и понятное. При этом не понимает какую проблему решают своим продуктом. Не видит дальнейшего развития или явно об этом не сообщает</div>
+                        <div class="anchor"><strong>50%</strong> Команда понимает основную ценность реализованного продукта. Может примерно донести план развития и он реализуем в будущем</div>
+                        <div class="anchor"><strong>100%</strong> Команда однозначно понимает ценность своего решения. Может сравнить свое решение с конкурентами и приводит сравнительный анализ. Есть порнятный и реализуемый план на 3 года развития.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="role-card is-recommended" data-role="backend">
+              <div class="role-top">
+                <div>
+                  <h3>Backend</h3>
+                  <p>Обязательная роль. Смотрит на серверную часть, целостность данных, API и устойчивость сервиса.</p>
+                </div>
+                <div class="badges">
+                  <span class="badge required">обязательная роль</span>
+                </div>
+              </div>
+              <div class="role-grid">
+                <section class="block">
+                  <h4>Разработка <span class="block-weight">45 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Архитектура системы</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Общая структура системы логична: выбор стека, разбиение на компоненты и взаимодействие между ними обоснованы. Решение легко объяснить и проследить на всём маршруте.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Структура системы не прослеживается, компоненты взаимодействуют хаотично.</div>
+                        <div class="anchor"><strong>50%</strong> Архитектурные решения понятны для основных компонентов и их взаимодействия.</div>
+                        <div class="anchor"><strong>100%</strong> Архитектура системы последовательна и обоснована требованиями кейса на всём маршруте.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Архитектура сервиса</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Код структурирован: есть разделение на слои, нет God-объектов и бизнес-логики в контроллерах. Зависимости управляемы, сервис можно расширять без переписывания.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Границы ответственности смешаны, логика сервиса расползается без явной структуры.</div>
+                        <div class="anchor"><strong>50%</strong> Структура сервиса внятна: основные зоны ответственности и слои различимы.</div>
+                        <div class="anchor"><strong>100%</strong> Архитектура сервиса не только понятна, но и последовательно выдержана в ключевых частях решения.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Модель данных и переходы состояний</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Схема данных отражает предметную область. Переходы состояний явно описаны и защищены от невалидных переходов. Нет возможности записать противоречивые данные.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Схема данных и переходы состояния выглядят случайными или противоречивыми.</div>
+                        <div class="anchor"><strong>50%</strong> Модель данных поддерживает основной сценарий, а ключевые переходы состояния понятны.</div>
+                        <div class="anchor"><strong>100%</strong> Данные и переходы состояния согласованы между собой и предсказуемо работают в критических точках сценария.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Тестирование <span class="block-weight">20 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Проверка бизнес-логики и контрактов</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Есть тесты на ключевую бизнес-логику и API-контракты. Проверяются успешные сценарии, ошибки валидации и граничные случаи.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Проверяется только успешный ответ, а правила логики и контракты по сути не тестируются.</div>
+                        <div class="anchor"><strong>50%</strong> Команда показывает проверки бизнес-логики и ключевых договорённостей по данным и ответам.</div>
+                        <div class="anchor"><strong>100%</strong> Критические правила логики и контракты проверяются последовательно и не остаются на уровне устного обещания.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Безопасное добавление изменений без поломки сценария</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Новый код не должен ломать существующие сценарии. В конце хакатона важнее сохранить работоспособность, чем бесконечно расширять объём.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Новые функции и правки вносятся без понимания, что уже собранный сценарий может сломаться.</div>
+                        <div class="anchor"><strong>50%</strong> Команда показывает, как проверяет, что новые изменения не ломают уже работающий сценарий и ключевые переходы.</div>
+                        <div class="anchor"><strong>100%</strong> Команда осознанно удерживает уже собранный сценарий при каждом изменении и в конце хакатона ставит сохранение работоспособности выше расширения объёма.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Эксплуатация <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Выпуск изменений и обновление схемы данных</div>
+                        <span class="criterion-points">5 б.</span>
+                      </div>
+                      <p class="criterion-desc">Миграции применяются без потери данных, путь от изменения к запуску понятен, порядок применения прозрачен, а откат не выглядит магией.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Путь от изменения к запуску неясен, а изменения схемы данных происходят неуправляемо.</div>
+                        <div class="anchor"><strong>50%</strong> Команда может объяснить, как выпускает изменения и обновляет схему данных без разрушения основного сценария.</div>
+                        <div class="anchor"><strong>100%</strong> Выпуск изменений и обновление схемы данных организованы предсказуемо, безопасно и без скрытых ручных ритуалов.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Наблюдаемость и диагностика сервиса</div>
+                        <span class="criterion-points">5 б.</span>
+                      </div>
+                      <p class="criterion-desc">Сервис логирует ключевые события и ошибки. По логам, метрикам или трассировке можно понять, что происходит без подключения отладчика.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Понять текущее состояние сервиса и локализовать сбой почти невозможно.</div>
+                        <div class="anchor"><strong>50%</strong> Есть базовые способы понять, что сервис работает, деградирует или уже сломался.</div>
+                        <div class="anchor"><strong>100%</strong> Сигналы состояния и диагностика позволяют быстро заметить проблему и локализовать её до полной потери сценария.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Системная интеграция <span class="block-weight">15 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">API и серверные контракты</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">API спроектировано логично: эндпоинты предсказуемы, форматы запросов и ответов консистентны, статус-коды корректны. Контракты задокументированы или очевидны из кода.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Точки входа и поведение сервиса устроены хаотично, единые контракты не читаются.</div>
+                        <div class="anchor"><strong>50%</strong> API и контракты понятны для основного сценария, ответы и ошибки ведут себя предсказуемо.</div>
+                        <div class="anchor"><strong>100%</strong> Серверные контракты последовательны, прозрачны и не создают неоднозначности в основных и пограничных сценариях.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Осознанность <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Архитектурные компромиссы и ограничения</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна уметь объяснить выбранную структуру сервиса, базу данных, синхронность или асинхронность и известные ограничения решения.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Архитектурные решения выглядят случайными или заимствованными без связи с кейсом.</div>
+                        <div class="anchor"><strong>50%</strong> Команда понимает основные ограничения и компромиссы серверной части.</div>
+                        <div class="anchor"><strong>100%</strong> Команда убедительно объясняет выбор структуры сервиса, данных и контрактов через требования кейса и слабые места реализации.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="role-card is-recommended" data-role="frontend">
+              <div class="role-top">
+                <div>
+                  <h3>Frontend</h3>
+                  <p>Трек по выбору. Смотрит на то, как критический путь проходит в интерфейсе, как обрабатываются состояния и не расходится ли клиент с данными.</p>
+                </div>
+                <div class="badges">
+                  <span class="badge track">трек по выбору</span>
+                </div>
+              </div>
+              <div class="role-grid">
+                <section class="block">
+                  <h4>Разработка <span class="block-weight">45 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Удобство использования (UX)</div>
+                        <span class="criterion-points">18 б.</span>
+                      </div>
+                      <p class="criterion-desc">Основной сценарий проходится логично, без лишних шагов и тупиков. Навигация интуитивна, система ведет себя предсказуемо для пользователя.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Интерфейс запутан, его сложно использовать.</div>
+                        <div class="anchor"><strong>50%</strong> Интерфейс логичен, но требует улучшений.</div>
+                        <div class="anchor"><strong>100%</strong> Интуитивно понятный интерфейс.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Визуальная привлекательность</div>
+                        <span class="criterion-points">18 б.</span>
+                      </div>
+                      <p class="criterion-desc">Шрифты, отступы, цвета и компоненты выглядят как часть одной системы. Нет разваливающихся элементов и стилевых конфликтов.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Дизайн устаревший, элементы не сочетаются.</div>
+                        <div class="anchor"><strong>50%</strong> Дизайн современный, но выглядит не гармонично.</div>
+                        <div class="anchor"><strong>100%</strong> Современный и визуально гармоничный интерфейс.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Адаптивность</div>
+                        <span class="criterion-points">9 б.</span>
+                      </div>
+                      <p class="criterion-desc">Интерфейс корректно отображается на разных разрешениях и не ломается при длинном тексте, пустых данных или нестандартном контенте.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Адаптивность не проработана, это мешает пользоваться интерфейсом.</div>
+                        <div class="anchor"><strong>50%</strong> Адаптивность реализована, но с недочетами.</div>
+                        <div class="anchor"><strong>100%</strong> Интерфейсом удобно пользоваться как с ноутбука, так и с телефона.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Тестирование <span class="block-weight">20 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Проверка критического пути</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Основной сценарий проходит от начала до конца.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Интерфейс не работает или проходит только узкий успешный сценарий.</div>
+                        <div class="anchor"><strong>50%</strong> Варианты сценария проходятся, но с проблемами.</div>
+                        <div class="anchor"><strong>100%</strong> На деплое фронтенда работает весь заявленный функционал.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Проверка клиентских состояний и ошибок</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Протестированы краевые случаи нестандартного поведения пользователей. Интерфейс не падает и показывает понятное сообщение.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Состояния краевых случаев почти не проверяются.</div>
+                        <div class="anchor"><strong>50%</strong> Команда показывает, как интерфейс ведёт себя в основных клиентских состояниях и при типовых ошибках.</div>
+                        <div class="anchor"><strong>100%</strong> Клиентские состояния и ошибки обработаны последовательно, а интерфейс остаётся понятным и не ломает сценарий.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Эксплуатация <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Поведение интерфейса при деградации системы</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Важно, как ведёт себя интерфейс, когда сервер отвечает медленно, возвращает ошибку или не отвечает вовсе: есть ли таймауты, повторы и понятные сообщения вместо белого экрана.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> При сбое серверной или другой части системы интерфейс ломается или вводит пользователя в заблуждение.</div>
+                        <div class="anchor"><strong>50%</strong> При ошибках и задержках интерфейс остаётся в целом понятным и не теряет основной контекст.</div>
+                        <div class="anchor"><strong>100%</strong> Деградация системы отражается в интерфейсе предсказуемо и помогает пользователю понять, что происходит и что делать дальше.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Системная интеграция <span class="block-weight">15 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Синхронизация интерфейса с системой</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Фронтенд корректно взаимодействует с API: запросы верны, ответы обрабатываются, нет рассинхрона между действием пользователя и состоянием на сервере.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Интерфейс не вызывает API, фронтенд не связан с другими частями системы.</div>
+                        <div class="anchor"><strong>50%</strong> Часть интерфейса не согласована с другими частями системы.</div>
+                        <div class="anchor"><strong>100%</strong> Интерфейс активно использует API и согласован с другими частями системы.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Осознанность <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Принятие решений при реализации интерфейса</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда может объяснить, почему выбран конкретный подход: структура компонентов, работа с состоянием, обработка ошибок. Решения аргументированы, а не случайны.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Решения по интерфейсу выглядят случайными и не связаны с приоритетами сценария.</div>
+                        <div class="anchor"><strong>50%</strong> Команда может объяснить основные решения по интерфейсу и ограничения текущей версии.</div>
+                        <div class="anchor"><strong>100%</strong> Команда ясно показывает, почему интерфейс реализован именно так и какие решения были приняты ради сохранения основного сценария.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="role-card is-recommended" data-role="mobile">
+              <div class="role-top">
+                <div>
+                  <h3>Mobile</h3>
+                  <p>Трек по выбору. Смотрит на то, как сценарий работает на устройстве, переживает ошибки связи и возвращается в актуальное состояние.</p>
+                </div>
+                <div class="badges">
+                  <span class="badge track">трек по выбору</span>
+                </div>
+              </div>
+              <div class="role-grid">
+                <section class="block">
+                  <h4>Разработка <span class="block-weight">45 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">UI/UX и навигация</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Оценивается, насколько качественно сделана навигация и реализован пользовательский опыт. Проверяется наличие дизайн-системы — консистентный дизайн на всех уровнях приложения (продукт и код).</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Есть проблемы и с навигацией, и с пользовательским опытом, а также отсутствует дизайн-система.</div>
+                        <div class="anchor"><strong>25%</strong> Есть проблемы с навигацией или с пользовательским опытом, а также отсутствует дизайн-система.</div>
+                        <div class="anchor"><strong>50%</strong> Есть дизайн-система, но есть проблемы и с навигацией, и с пользовательским опытом.</div>
+                        <div class="anchor"><strong>75%</strong> Есть дизайн-система, но есть проблемы с навигацией или с пользовательским опытом.</div>
+                        <div class="anchor"><strong>100%</strong> Всё хорошо.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Визуальная привлекательность</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Оценивается, насколько качественно и актуально выполнен UI приложения.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Устаревший дизайн. Полностью выбивается из принятых правил на платформе. Не используются никакие основные системные компоненты для дизайна.</div>
+                        <div class="anchor"><strong>25%</strong> Дизайн с явными проблемами, но встречаются системные компоненты, а также элементы, соответствующие правилам платформы.</div>
+                        <div class="anchor"><strong>50%</strong> Дизайн базовый (без изысков). Используются только системные компоненты без доработок.</div>
+                        <div class="anchor"><strong>75%</strong> Базовый функциональный дизайн с точечным использованием собственных компонентов.</div>
+                        <div class="anchor"><strong>100%</strong> Красивый и особо качественный дизайн. Используются и системные, и собственные компоненты с особым качеством реализации.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Описание функционала и завершённость пользовательских сценариев</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">Оцениваются документы с описанием представляемого к защите функционала и описанием завершённости. Должны быть указаны, какие именно базовые и экстра-функциональные единицы присутствуют в проекте, а также явно указано, что гарантированно соединено с бэкендом.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Нет ни описания функционала, ни пользовательских сценариев (API).</div>
+                        <div class="anchor"><strong>25%</strong> Нет одного из документов. Другой представлен с заметными недочётами.</div>
+                        <div class="anchor"><strong>50%</strong> Представлены оба документа с заметными недочётами.</div>
+                        <div class="anchor"><strong>75%</strong> Один из документов полностью качественно описан. Другой — с заметными недочётами.</div>
+                        <div class="anchor"><strong>100%</strong> Качественно описан базовый и экстра-функционал. Качественно описаны используемые API в конкретных сценариях.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Тестирование <span class="block-weight">20 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Тестовые сценарии</div>
+                        <span class="criterion-points">7 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда протестировала включительные и краевые пользовательские пути перед защитой. Проведено полное ручное тестирование на базе написанных тестовых сценариев. Представлены пользовательские сценарии формата (входные данные — ожидание — факт) с обязательной записью (скринкасты) тестирования и финальным итогом прогона (пройден ли сценарий или нет).</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Отсутствуют тестовые сценарии или заметно низкого качества.</div>
+                        <div class="anchor"><strong>25%</strong> Покрыты только основные пользовательские сценарии. Присутствуют недочёты.</div>
+                        <div class="anchor"><strong>50%</strong> Покрыты только основные пользовательские сценарии. Отсутствуют недочёты.</div>
+                        <div class="anchor"><strong>75%</strong> Тестовые сценарии покрывают все основные и краевые пользовательские пути. Присутствуют незначительные недочёты.</div>
+                        <div class="anchor"><strong>100%</strong> Тестовые сценарии покрывают все основные и краевые пользовательские пути. Отсутствуют недочёты.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Работоспособность и баги</div>
+                        <span class="criterion-points">7 б.</span>
+                      </div>
+                      <p class="criterion-desc">Приложение работает корректно без сбоев. Все методы подключены к бэкенду. Пользовательские сценарии завершённые и корректно работают.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Приложение не запускается.</div>
+                        <div class="anchor"><strong>25%</strong> В приложении присутствует краш.</div>
+                        <div class="anchor"><strong>50%</strong> Есть серьёзные баги или много багов, или нет связи с бэкендом в каких-либо API.</div>
+                        <div class="anchor"><strong>75%</strong> Есть мелкие баги.</div>
+                        <div class="anchor"><strong>100%</strong> Отсутствуют баги и проблемы работоспособности.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Производительность</div>
+                        <span class="criterion-points">3 б.</span>
+                      </div>
+                      <p class="criterion-desc">Приложение работает без фризов, подлагиваний и проблем с производительностью, влияющих на опыт клиента. Корректно организована работа с большим объёмом данных и отображением на UI.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Присутствуют серьёзные проблемы с производительностью.</div>
+                        <div class="anchor"><strong>50%</strong> Есть локальные проблемы с производительностью.</div>
+                        <div class="anchor"><strong>100%</strong> Отсутствуют проблемы с производительностью.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Обработка ошибок</div>
+                        <span class="criterion-points">3 б.</span>
+                      </div>
+                      <p class="criterion-desc">Все ошибки должны обрабатываться. Приложение должно корректно обрабатывать краевые сценарии с невалидными данными.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Отсутствуют обработки ошибок и валидации.</div>
+                        <div class="anchor"><strong>50%</strong> Есть участки с необработанными ошибками.</div>
+                        <div class="anchor"><strong>100%</strong> Все ошибки обрабатываются.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Эксплуатация <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Дебаг-панель и клиентская диагностика</div>
+                        <span class="criterion-points">5 б.</span>
+                      </div>
+                      <p class="criterion-desc">Нужно иметь возможность наблюдения и отслеживания поведения приложения, особенно при проблемах с бэкендом. Необходимо иметь экран — дебаг-панель, которая предоставит просмотр логов ключевых сценариев и возможность подменить ответ бэкенда заготовленными JSON для API (для тестирования).</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Отсутствует дебаг-панель или нет логов и моков.</div>
+                        <div class="anchor"><strong>50%</strong> Присутствует дебаг-панель. Присутствует и работает корректно либо логи, либо моки.</div>
+                        <div class="anchor"><strong>100%</strong> Присутствует дебаг-панель. Логи присутствуют и работают. Моки для API присутствуют и применяются.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Сборка и запуск мобильного приложения (APK/IPA)</div>
+                        <span class="criterion-points">5 б.</span>
+                      </div>
+                      <p class="criterion-desc">Приложение должно собираться, устанавливаться и запускаться без скрытых ручных действий и неочевидных условий.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Сборка или запуск зависят от неочевидных ручных действий и нестабильны.</div>
+                        <div class="anchor"><strong>50%</strong> Приложение можно собрать, установить и запустить по понятному пути.</div>
+                        <div class="anchor"><strong>100%</strong> Сборка и запуск выглядят предсказуемо и воспроизводимо даже без участия автора приложения.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Системная интеграция <span class="block-weight">15 б.</span></h4>
+                  <div class="criteria-list">
+                      <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Общее качество контракта для мобильного приложения</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc"> Оценивается общий вид системы с позиции удоства использования мобильной платформой.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Нет связи с бэкендом.</div>
+                        <div class="anchor"><strong>50%</strong> Приложение связано с бэкендом. API не оптимизирован под нужды и ограничения мобильных устройств. API не удобно использовать и/или оно не соответсвует контексту.</div>
+                        <div class="anchor"><strong>100%</strong> Приложение связано с бэкендом. API спроектировано под нужды и ограничения мобильных устройств. API удобно и соответсвует контексту.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Осознанность <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Обоснованность инженерных решений</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна понимать текущий инженерный контекст и обосновывать все технические решения (технология, архитектура и т.п.).</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Команда не может объяснить свои инженерных решения или не делала такие решения вовсе.</div>
+                        <div class="anchor"><strong>50%</strong> Команда понимает основные элементы технических аспектов проекта. Не могут обосновать часть решений или обоснование неубедительно.</div>
+                        <div class="anchor"><strong>100%</strong> Команды понимают основные элементы технических аспектов проекта. Все обоснования четкие (допустимы незначительные недочеты).</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="role-card is-recommended" data-role="ml">
+              <div class="role-top">
+                <div>
+                  <h3>ML</h3>
+                  <p>Трек по выбору. Смотрит на встраивание модели в сценарий, проверку, устойчивость и объяснимость результата.</p>
+                </div>
+                <div class="badges">
+                  <span class="badge track">трек по выбору</span>
+                  <span class="badge focus">акцент на интеграции</span>
+                </div>
+              </div>
+              <div class="role-grid">
+                <section class="block">
+                  <h4>Разработка <span class="block-weight">45 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Реализация ML-компонента</div>
+                        <span class="criterion-points">14 б.</span>
+                      </div>
+                      <p class="criterion-desc">Модель встроена в систему как рабочий компонент, а не как отдельный демонстрационный скрипт.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> ML-компонент существует отдельно от решения и не встроен в устойчивый сценарий.</div>
+                        <div class="anchor"><strong>50%</strong> ML-компонент работает в базовом сценарии и влияет на поведение системы.</div>
+                        <div class="anchor"><strong>100%</strong> ML-компонент встроен системно: контракты понятны, отказ не разрушает основной сценарий.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Контур обучения, обновления и версионирования</div>
+                        <span class="criterion-points">14 б.</span>
+                      </div>
+                      <p class="criterion-desc">Понятно, как готовятся данные, как обновляется модель и как связаны версии данных, конфигурации и весов.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Обучение и обновление модели выглядят как разовый ручной эксперимент.</div>
+                        <div class="anchor"><strong>50%</strong> Есть базовое разделение обучения и применения модели, понятны ключевые версии и шаги обновления.</div>
+                        <div class="anchor"><strong>100%</strong> Контур обучения и обновления выглядит прослеживаемым и не ломает основной сценарий.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Влияние на сценарий и обработка неопределённости</div>
+                        <span class="criterion-points">11 б.</span>
+                      </div>
+                      <p class="criterion-desc">Важно, влияет ли результат модели на сценарий и что происходит, когда модель отвечает неуверенно или ошибается.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Результат модели почти не влияет на сценарий или ломает систему при ошибке.</div>
+                        <div class="anchor"><strong>50%</strong> Результат модели влияет на сценарий, а при ошибке есть базовый безопасный режим.</div>
+                        <div class="anchor"><strong>100%</strong> Неопределённость модели обработана системно, а сценарий сохраняет устойчивость при сомнительном результате.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Объяснимость результата модели</div>
+                        <span class="criterion-points">6 б.</span>
+                      </div>
+                      <p class="criterion-desc">Должно быть понятно, может ли пользователь или оператор понять, почему система выдала именно такой результат.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Модель выдаёт результат без какой-либо интерпретации.</div>
+                        <div class="anchor"><strong>50%</strong> Есть базовое объяснение результата для пользователя или оператора.</div>
+                        <div class="anchor"><strong>100%</strong> Объяснение встроено в сценарий и помогает понять причину решения без дополнительной расшифровки.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Тестирование <span class="block-weight">20 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Оценка качества и валидация</div>
+                        <span class="criterion-points">12 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна показать, как оценивала качество модели и почему этой проверки достаточно для кейса.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Формализованная оценка качества практически отсутствует.</div>
+                        <div class="anchor"><strong>50%</strong> Есть базовая схема валидации и ключевые метрики качества.</div>
+                        <div class="anchor"><strong>100%</strong> Валидация выстроена осмысленно, а команда понимает ограничения полученного качества.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Ошибки модели и границы применимости</div>
+                        <span class="criterion-points">8 б.</span>
+                      </div>
+                      <p class="criterion-desc">Важно понимать, где модели уже нельзя доверять и как система ведёт себя при ошибочном результате.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Границы применимости и типовые ошибки модели не определены.</div>
+                        <div class="anchor"><strong>50%</strong> Команда понимает основные ошибки модели и может показать базовые негативные сценарии.</div>
+                        <div class="anchor"><strong>100%</strong> Границы применимости определены явно, а ошибки модели не разрушают поведение продукта.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Эксплуатация <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Мониторинг качества и деградации</div>
+                        <span class="criterion-points">5 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна понимать, как заметить ухудшение качества модели и изменения во входных данных.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Средства наблюдения за качеством модели отсутствуют.</div>
+                        <div class="anchor"><strong>50%</strong> Есть базовые сигналы качества и состояния ML-компонента.</div>
+                        <div class="anchor"><strong>100%</strong> Деградация качества и состояния модели отслеживается системно и заранее заметна.</div>
+                      </div>
+                    </article>
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Резервный режим и ограничения модели</div>
+                        <span class="criterion-points">5 б.</span>
+                      </div>
+                      <p class="criterion-desc">Если модель даёт плохой результат или отказывает, продукт должен переходить в безопасный режим, а не ломать сценарий.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Отказ модели приводит к поломке основного сценария.</div>
+                        <div class="anchor"><strong>50%</strong> Есть базовые механизмы ограничения или отключения модели.</div>
+                        <div class="anchor"><strong>100%</strong> Резервный режим включается по понятным условиям и не разрушает работу продукта.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Системная интеграция <span class="block-weight">15 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Встраивание ML-компонента в сценарий</div>
+                        <span class="criterion-points">15 б.</span>
+                      </div>
+                      <p class="criterion-desc">ML-компонент должен быть встроен в общую архитектуру решения, а его результат должен проходить через остальные части системы предсказуемо.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> ML-компонент существует отдельно от основного сценария и не встроен в общую логику системы.</div>
+                        <div class="anchor"><strong>50%</strong> Основной сценарий интеграции реализован, а потоки данных между частями решения в целом понятны.</div>
+                        <div class="anchor"><strong>100%</strong> ML встроен в систему целостно: ошибки изолируются, а согласованность состояния сохраняется.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <section class="block">
+                  <h4>Осознанность <span class="block-weight">10 б.</span></h4>
+                  <div class="criteria-list">
+                    <article class="criterion">
+                      <div class="criterion-head">
+                        <div class="criterion-title">Осознанность выбора подхода</div>
+                        <span class="criterion-points">10 б.</span>
+                      </div>
+                      <p class="criterion-desc">Команда должна уметь объяснить, почему выбрала именно этот ML-подход, от каких альтернатив отказалась и какие ограничения считает ключевыми.</p>
+                      <div class="anchors">
+                        <div class="anchor"><strong>0%</strong> Выбранный подход не объяснён и выглядит случайным.</div>
+                        <div class="anchor"><strong>50%</strong> Команда понимает базовые ограничения выбранного подхода.</div>
+                        <div class="anchor"><strong>100%</strong> Команда системно объясняет выбор подхода, отказ от альтернатив и цену компромиссов.</div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        let activeView = "all";
+        const buttons = Array.from(document.querySelectorAll(".track-button"));
+        const cards = Array.from(document.querySelectorAll(".role-card[data-role]"));
+        const status = document.getElementById("track-status");
+        const exportButton = document.getElementById("export-json");
+
+        function sync() {
+          buttons.forEach((button) => {
+            const view = button.dataset.view;
+            button.classList.toggle("is-active", view === activeView);
+            button.setAttribute("aria-pressed", String(view === activeView));
+          });
+
+          cards.forEach((card) => {
+            const role = card.dataset.role;
+            const visible = activeView === "all" || role === activeView;
+            card.hidden = !visible;
+            card.classList.toggle("is-recommended", visible);
+          });
+
+          if (activeView === "all") {
+            status.textContent = "Показаны все роли.";
+            return;
+          }
+
+          const viewName = document.createElement("strong");
+          viewName.textContent =
+            activeView === "product"
+              ? "Product"
+              : activeView === "backend"
+                ? "Backend"
+                : activeView === "frontend"
+                  ? "Frontend"
+                  : activeView === "mobile"
+                    ? "Mobile"
+                    : "ML";
+          status.replaceChildren("Показана роль ", viewName, ".");
+        }
+
+        function buildCriteriaJson() {
+          return {
+            exported_at: new Date().toISOString(),
+            roles: cards.map((card) => {
+              const title = card.querySelector(".role-top h3")?.textContent?.trim() || "";
+              const description = card.querySelector(".role-top p")?.textContent?.trim() || "";
+              const badges = Array.from(card.querySelectorAll(".badge")).map((badge) => badge.textContent.trim());
+              const blocks = Array.from(card.querySelectorAll(".role-grid > .block")).map((block) => {
+                const heading = block.querySelector("h4");
+                const weight = heading?.querySelector(".block-weight")?.textContent?.trim() || "";
+                const blockName = heading ? heading.childNodes[0].textContent.trim() : "";
+                const criteria = Array.from(block.querySelectorAll(".criterion")).map((criterion) => {
+                  const name = criterion.querySelector(".criterion-title")?.textContent?.trim() || "";
+                  const points = criterion.querySelector(".criterion-points")?.textContent?.trim() || "";
+                  const descriptionText = criterion.querySelector(".criterion-desc")?.textContent?.trim() || "";
+                  const anchors = {};
+                  Array.from(criterion.querySelectorAll(".anchor")).forEach((anchorNode) => {
+                    const level = anchorNode.querySelector("strong")?.textContent?.trim() || "";
+                    const fullText = anchorNode.textContent.trim();
+                    const valueText = fullText.replace(level, "").trim();
+                    if (level) {
+                      anchors[level] = valueText;
+                    }
+                  });
+                  return {
+                    name,
+                    points,
+                    description: descriptionText,
+                    anchors,
+                  };
+                });
+                return {
+                  name: blockName,
+                  points: weight,
+                  criteria,
+                };
+              });
+
+              return {
+                role: title,
+                description,
+                badges,
+                blocks,
+              };
+            }),
+          };
+        }
+
+        function downloadJson() {
+          const data = buildCriteriaJson();
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "participants-criteria.json";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            activeView = button.dataset.view;
+            sync();
+          });
+        });
+
+        exportButton.addEventListener("click", downloadJson);
+
+        sync();
+      })();
+    </script>
+  
+
+<deepl-input-controller translate="no"><template shadowrootmode="open"><link rel="stylesheet" href="chrome-extension://fancfknaplihpclbhbpclnmmjcjanbaf/build/content.css"><div dir="ltr" style="visibility: initial !important;"><div class="dl-input-translation-container svelte-95aucy"><div></div></div></div></template></deepl-input-controller></body></html>

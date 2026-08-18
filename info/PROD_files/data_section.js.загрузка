@@ -1,0 +1,569 @@
+(function initDataSection() {
+  const DATASETS = [
+    {
+      title: "T‑Match — сервис знакомств на поведенческой совместимости",
+      links: [
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Dating/Data_0.zip",
+          label: "Data_0.zip",
+          note: "80 МБ, подходит для знакомства со структурой данных",
+        },
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Dating/Data_1.zip",
+          label: "Data_1.zip",
+        },
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Dating/Data_2.zip",
+          label: "Data_2.zip",
+        },
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Dating/Data_3.zip",
+          label: "Data_3.zip",
+        },
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Dating/Data_4.zip",
+          label: "Data_4.zip",
+        },
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Dating/Data_5.zip",
+          label: "Data_5.zip",
+        },
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Dating/Data_6.zip",
+          label: "Data_6.zip",
+        },
+      ],
+      files: [
+        {
+          name: "CSV с транзакциями клиентов",
+          description: "транзакции клиентов, по которым можно собрать поведенческий профиль пользователя.",
+          fields: [
+            {
+              name: "party_rk",
+              description: "идентификатор клиента, чтобы собрать все операции одного пользователя",
+            },
+            {
+              name: "transaction_rk",
+              description: "идентификатор транзакции, чтобы различать отдельные покупки",
+            },
+            {
+              name: "real_transaction_dttm",
+              description: "дата и время операции, нужны для анализа ритма и времени активности",
+            },
+            {
+              name: "merchant_type_code",
+              description: "тип торговой точки, нужен для понимания вида трат",
+            },
+            {
+              name: "merchant_nm",
+              description: "конкретный мерчант, нужен чтобы видеть любимые места и сервисы",
+            },
+            {
+              name: "category_nm",
+              description: "укрупненная категория покупки, нужна для построения профиля интересов",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Кэшбэки — конструктор персонального кэшбэка",
+      links: [
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Cashback/Data.zip",
+          label: "Data.zip",
+        },
+        {
+          href: "assets/cashbacks/validate_data.zip",
+          label: "validate_data.zip",
+          note: "дополнительный датасет для проверки решения и демонстрации в UI",
+        },
+      ],
+      files: [
+        {
+          name: "cb.csv",
+          description: "датасет для выбора категории кэшбэка.",
+          fields: [
+            {
+              name: "party_rk",
+              description: "идентификатор клиента",
+            },
+            {
+              name: "hcb_month",
+              description: "месяц, для которого рассматривается предложение",
+            },
+            {
+              name: "loyalty_cashback_category_nm",
+              description: "категория кэшбэка, которую можно предложить клиенту",
+            },
+            {
+              name: "date_first_trnx_prev_3m",
+              description: "дата первой транзакции клиента в этой категории за последние 3 месяца",
+            },
+            {
+              name: "gmv_prev_3m",
+              description: "общий оборот клиента в этой категории за предыдущие 3 месяца",
+            },
+            {
+              name: "num_trnx_prev_3m",
+              description: "количество транзакций клиента в этой категории за предыдущие 3 месяца",
+            },
+            {
+              name: "hcash_cashback_prev_3m",
+              description: "сумма выплаченного кэшбэка клиенту в этой категории за предыдущие 3 месяца",
+            },
+            {
+              name: "gmv_with_cb_prev_3m",
+              description: "оборот покупок, по которым клиент получал кэшбэк, за предыдущие 3 месяца",
+            },
+            {
+              name: "gmv_month",
+              description: "общий оборот клиента в категории в текущем месяце",
+            },
+            {
+              name: "active_flg",
+              description: "совершил ли клиент покупку в этой категории в текущем месяце",
+            },
+            {
+              name: "offer_score",
+              description: "скоринговый признак вероятности покупки в категории",
+            },
+            {
+              name: "gmv",
+              description: "оборот покупок клиента, по которым начислялся кэшбэк",
+            },
+            {
+              name: "cashback",
+              description: "сумма кэшбэка, выплаченного клиенту в текущем месяце",
+            },
+          ],
+        },
+        {
+          name: "dano.xlsx",
+          description: "датасет для выбора процента кэшбэка в категории «Супермаркеты».",
+          fields: [
+            {
+              name: "hcb_month",
+              description: "месяц начисления повышенных категорий, расчётный месяц",
+            },
+            {
+              name: "client_id",
+              description: "идентификатор клиента",
+            },
+            {
+              name: "cb_percent",
+              description: "процент кэшбэка, который предлагается клиенту",
+            },
+            {
+              name: "active_flg",
+              description: "активировал ли клиент категорию кэшбэка в этом месяце",
+            },
+            {
+              name: "order_cnt",
+              description: "количество заказов клиента в категории супермаркеты за месяц",
+            },
+            {
+              name: "order_flg",
+              description: "был ли хотя бы один заказ в категории супермаркеты",
+            },
+            {
+              name: "gmv",
+              description: "оборот клиента в категории за месяц",
+            },
+            {
+              name: "cashback_amt",
+              description: "выплаченный кэшбэк клиенту за месяц",
+            },
+            {
+              name: "gmv_online",
+              description: "оборот онлайн-покупок в категории супермаркеты",
+            },
+            {
+              name: "gmv_offline",
+              description: "оборот офлайн-покупок в категории супермаркеты",
+            },
+            {
+              name: "orders_online",
+              description: "количество онлайн-заказов в категории супермаркеты",
+            },
+            {
+              name: "orders_offline",
+              description: "количество офлайн-заказов в категории супермаркеты",
+            },
+            {
+              name: "soc_dem___gender_cd",
+              description: "пол клиента, обезличенный код",
+            },
+            {
+              name: "soc_dem___education_level_cd",
+              description: "уровень образования",
+            },
+            {
+              name: "soc_dem___marital_status_cd",
+              description: "семейное положение",
+            },
+            {
+              name: "soc_dem___children_cnt",
+              description: "количество детей",
+            },
+            {
+              name: "soc_dem___foreign_flg",
+              description: "является ли клиент иностранным гражданином",
+            },
+            {
+              name: "loyalty_cashback_category_nm_arr",
+              description: "список категорий кэшбэка, выданных клиенту",
+            },
+            {
+              name: "cb_percent_arr",
+              description: "проценты кэшбэка по выданным категориям",
+            },
+            {
+              name: "active_flg_arr",
+              description: "флаги активации по выданным категориям",
+            },
+            {
+              name: "cashback_arr",
+              description: "кэшбэк по выданным категориям",
+            },
+            {
+              name: "lifestyle___super_cnt",
+              description: "общее количество покупок в супермаркетах в Т-Банке",
+            },
+            {
+              name: "lifestyle___super_ordered_month_cnt",
+              description: "количество месяцев с покупками в супермаркетах",
+            },
+            {
+              name: "lifestyle___super_cnt_30",
+              description: "количество покупок в супермаркетах за 30 дней",
+            },
+            {
+              name: "lifestyle___super_cnt_90",
+              description: "количество покупок в супермаркетах за 90 дней",
+            },
+            {
+              name: "lifestyle___super_cnt_180",
+              description: "количество покупок в супермаркетах за 180 дней",
+            },
+            {
+              name: "lifestyle___super_cnt_365",
+              description: "количество покупок в супермаркетах за 365 дней",
+            },
+            {
+              name: "lifestyle___super_sum",
+              description: "сумма покупок в супермаркетах в Т-Банке",
+            },
+            {
+              name: "lifestyle___super_sum_30",
+              description: "сумма покупок в супермаркетах за 30 дней",
+            },
+            {
+              name: "lifestyle___super_sum_90",
+              description: "сумма покупок в супермаркетах за 90 дней",
+            },
+            {
+              name: "lifestyle___super_sum_180",
+              description: "сумма покупок в супермаркетах за 180 дней",
+            },
+            {
+              name: "lifestyle___super_sum_365",
+              description: "сумма покупок в супермаркетах за 365 дней",
+            },
+            {
+              name: "lifestyle___super_last_order_days_ago",
+              description: "сколько дней прошло с последней покупки в супермаркетах",
+            },
+            {
+              name: "lifestyle___super_first_order_days_ago",
+              description: "сколько дней прошло с первой покупки в супермаркетах",
+            },
+            {
+              name: "lifestyle___super_cashback_sum",
+              description: "суммарный кэшбэк в супермаркетах в Т-Банке",
+            },
+            {
+              name: "lifestyle___super_cashback_sum_30",
+              description: "кэшбэк за 30 дней в супермаркетах",
+            },
+            {
+              name: "lifestyle___super_cashback_sum_90",
+              description: "кэшбэк за 90 дней в супермаркетах",
+            },
+            {
+              name: "lifestyle___super_cashback_sum_180",
+              description: "кэшбэк за 180 дней в супермаркетах",
+            },
+            {
+              name: "lifestyle___super_cashback_sum_365",
+              description: "кэшбэк за 365 дней в супермаркетах",
+            },
+            {
+              name: "lifestyle___fuel_cnt_365",
+              description: "количество транзакций в сервисе Т-Банк Топливо за год",
+            },
+            {
+              name: "lifestyle___air_cnt_365",
+              description: "количество покупок авиабилетов через Т-Банк Авиабилеты",
+            },
+            {
+              name: "lifestyle___afisha_sum_365",
+              description: "сумма трат на развлечения за год через Т-Банк Афишу",
+            },
+            {
+              name: "mb_session___cnt_90",
+              description: "количество сессий в мобильном банке за 90 дней",
+            },
+            {
+              name: "mb_session___duration_sec_sum_90",
+              description: "суммарная длительность сессий за 90 дней",
+            },
+            {
+              name: "mb_session___min_days_ago",
+              description: "сколько дней назад был последний вход",
+            },
+            {
+              name: "soc_dem___age_bucket",
+              description: "возрастной бакет клиента",
+            },
+            {
+              name: "soc_dem___income_bucket",
+              description: "бакет дохода клиента",
+            },
+          ],
+        },
+        {
+          name: "validate.csv",
+          description: "дополнительный датасет с фактическим GMV по клиенту, месяцу и категории для проверки решения и показа результата в UI.",
+          fields: [
+            {
+              name: "party_rk",
+              description: "идентификатор клиента",
+            },
+            {
+              name: "hcb_month",
+              description: "месяц, для которого проверяется результат",
+            },
+            {
+              name: "loyalty_cashback_category_nm",
+              description: "категория кэшбэка, по которой есть факт",
+            },
+            {
+              name: "gmv",
+              description: "фактический оборот по этой категории",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "PvP-карточная игра в экосистеме банка",
+      links: [
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/TripleTriade/Data.zip",
+          label: "Data.zip",
+        },
+      ],
+      files: [
+        {
+          name: "games_data_product_case_032026.csv",
+          description: "таблица по пользователям, где собраны признаки банковской и игровой активности.",
+          fields: [
+            {
+              name: "party_rk",
+              description: "идентификатор клиента, нужен чтобы связать признаки с конкретным игроком",
+            },
+            {
+              name: "deb_card_flg, cred_card_flg",
+              description: "наличие банковских продуктов, дают общий контекст по активности клиента",
+            },
+            {
+              name: "mb_session_all_count",
+              description: "число сессий в мобильном банке, показывает общую вовлеченность",
+            },
+            {
+              name: "wordle_game_ses_cnt, quizi_game_ses_cnt",
+              description: "активность в других игровых механиках, нужна как прокси игрового интереса",
+            },
+            {
+              name: "game_task_done_flg",
+              description: "выполнял ли пользователь игровые задания, показывает глубину вовлечения",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Пульс — формат ежедневного финансового опыта",
+      links: [
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/Pulse/Data.zip",
+          label: "Data.zip",
+        },
+      ],
+      files: [
+        {
+          name: "profiles.csv и profiles_tag.csv",
+          description: "профили пользователей и их теги интересов.",
+          fields: [
+            {
+              name: "profile_id",
+              description: "ключ пользователя, по которому связываются все действия",
+            },
+            {
+              name: "registrate_dttm, profile_type_code, profile_image_flg, desription_flg",
+              description: "характеристики профиля и его заполненности",
+            },
+            {
+              name: "tag_category_code, tag_type_code",
+              description: "интересы и категории, связанные с пользователем",
+            },
+          ],
+        },
+        {
+          name: "posts.csv и posts_tag.csv",
+          description: "контент ленты и его разметка.",
+          fields: [
+            {
+              name: "pulse_post_id",
+              description: "ключ поста",
+            },
+            {
+              name: "post_txt, create_dttm",
+              description: "текст поста и время публикации",
+            },
+            {
+              name: "ticker_flg, hashtag_flg, strategy_flg, image_flg, mention_profile_flg",
+              description: "признаки состава и типа контента",
+            },
+            {
+              name: "tag_category_code, tag_type_code, tag_properties_json",
+              description: "тематические теги и свойства поста",
+            },
+          ],
+        },
+        {
+          name: "subscription.csv, reaction.csv, comment.csv, views_part*.csv",
+          description: "действия пользователей в ленте.",
+          fields: [
+            {
+              name: "subscriber_profile_id",
+              description: "связи подписки между профилями",
+            },
+            {
+              name: "reaction_type_code",
+              description: "тип реакции на пост",
+            },
+            {
+              name: "quality_view_flg, subscriber_view_flg",
+              description: "признаки качества просмотра и контекста показа",
+            },
+            {
+              name: "create_dttm, event_dttm",
+              description: "время действия пользователя",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "BrandRadar — мониторинг репутации бренда",
+      links: [
+        {
+          href: "https://storage.yandexcloud.net/olympic-prod-data/BrandRadar/Data.zip",
+          label: "Data.zip",
+        },
+      ],
+      files: [
+        {
+          name: "Мобайл_X-Prod.xlsx",
+          description: "таблица с выгрузкой упоминаний бренда из внешних источников, где каждая строка — отдельное сообщение или публикация.",
+          fields: [
+            {
+              name: "Hash сообщения, ID сообщения, Дата, Время",
+              description: "идентификация сообщения и работа с временной шкалой",
+            },
+            {
+              name: "Заголовок, Текст, Сюжет",
+              description: "основное текстовое содержание для анализа",
+            },
+            {
+              name: "Источник, Url, Тип источника, Автор, Место публикации",
+              description: "контекст происхождения сообщения",
+            },
+            {
+              name: "Аудитория, Комментариев, Репостов, Лайков, Вовлеченность, Просмотры",
+              description: "масштаб распространения и реакция аудитории",
+            },
+            {
+              name: "Тональность, Роль объекта, Агрессия, Дублей, WOM, Обработано, Редевантность",
+              description: "аналитические признаки для оценки риска и важности",
+            },
+          ],
+        },
+      ],
+    },
+  ];
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function renderLinks(links) {
+    return links
+      .map((link) => {
+        const note = link.note ? ` <span class="dataset-link-note">— ${escapeHtml(link.note)}</span>` : "";
+        return `<li><a href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer noopener">${escapeHtml(link.label)}</a>${note}</li>`;
+      })
+      .join("");
+  }
+
+  function renderFiles(files) {
+    return files
+      .map((file) => {
+        const fields = file.fields
+          .map(
+            (field) =>
+              `<li><code>${escapeHtml(field.name)}</code> — ${escapeHtml(field.description)}</li>`,
+          )
+          .join("");
+
+        return `
+          <div class="dataset-file">
+            <p><strong><code>${escapeHtml(file.name)}</code></strong> — ${escapeHtml(file.description)}</p>
+            <ul class="dataset-fields">${fields}</ul>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderProdDataSection() {
+    const blocks = DATASETS.map((dataset) => {
+      return `
+        <section class="dataset-card">
+          <h3>${escapeHtml(dataset.title)}</h3>
+          <ul class="dataset-links">${renderLinks(dataset.links)}</ul>
+          <details class="dataset-details">
+            <summary>Описание данных</summary>
+            <div class="dataset-details__body">
+              ${renderFiles(dataset.files)}
+            </div>
+          </details>
+        </section>
+      `;
+    }).join("");
+
+    return `
+      <h2>Данные</h2>
+      <p>Ссылки на архивы с данными по кейсам и краткое описание того, что лежит внутри.</p>
+      <div class="dataset-grid">${blocks}</div>
+    `;
+  }
+
+  window.renderProdDataSection = renderProdDataSection;
+})();

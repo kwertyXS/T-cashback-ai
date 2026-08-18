@@ -1,0 +1,174 @@
+/* global marked */
+
+const renderDataSection = window.renderProdDataSection ?? (() => "<h2>Данные</h2><p>Не удалось загрузить раздел с описанием данных.</p>");
+
+const CASES = [
+  {
+    id: "tmatch",
+    title: "T‑Match — сервис знакомств на поведенческой совместимости",
+  },
+  {
+    id: "cashback",
+    title: "Кэшбэки — конструктор персонального кэшбэка",
+  },
+  {
+    id: "pvp_cards",
+    title: "PvP-карточная игра в экосистеме банка",
+  },
+  {
+    id: "proto",
+    title: "AI‑прототипирование: структурный UI-редактор",
+  },
+  {
+    id: "copilot",
+    title: "AI‑Copilot для платформ с API",
+  },
+  {
+    id: "pulse",
+    title: "Пульс — формат ежедневного финансового опыта",
+  },
+  {
+    id: "brandradar",
+    title: "BrandRadar — мониторинг репутации бренда",
+  },
+  {
+    id: "data",
+    title: "Данные",
+    isDataSection: true,
+  },
+];
+
+const tablistEl = document.getElementById("tablist");
+const statusEl = document.getElementById("status");
+const contentEl = document.getElementById("content");
+
+const state = {
+  activeId: null,
+  cache: new Map(),
+};
+
+marked.setOptions({
+  gfm: true,
+  breaks: false,
+  mangle: false,
+  headerIds: false,
+});
+
+function showStatus(message, { kind = "info" } = {}) {
+  statusEl.textContent = message;
+  statusEl.classList.toggle("status--show", Boolean(message));
+  statusEl.classList.toggle("status--error", kind === "error");
+}
+
+function getCaseById(id) {
+  return CASES.find((c) => c.id === id) ?? null;
+}
+
+function getInitialId() {
+  const fromHash = new URLSearchParams((location.hash || "").replace(/^#/, "")).get("case");
+  if (fromHash && getCaseById(fromHash)) return fromHash;
+  return CASES[0]?.id ?? null;
+}
+
+function setHashId(id) {
+  const params = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+  params.set("case", id);
+  location.hash = params.toString();
+}
+
+function renderTabs() {
+  tablistEl.innerHTML = "";
+
+  for (const c of CASES) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab";
+    btn.role = "tab";
+    btn.id = `tab-${c.id}`;
+    btn.setAttribute("aria-selected", c.id === state.activeId ? "true" : "false");
+    btn.setAttribute("aria-controls", `panel-${c.id}`);
+    btn.addEventListener("click", () => selectCase(c.id));
+
+    const title = document.createElement("div");
+    title.className = "tab__title";
+    title.textContent = c.title;
+
+    btn.append(title);
+    tablistEl.append(btn);
+  }
+}
+
+function b64ToUtf8(b64) {
+  const binaryString = atob(b64);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+function getBundledMarkdown(caseId) {
+  const bundle = window.__CASES_BUNDLE_B64__;
+  if (!bundle || typeof bundle !== "object") return null;
+  const b64 = bundle[caseId];
+  if (!b64 || typeof b64 !== "string") return null;
+  return b64ToUtf8(b64);
+}
+
+async function loadCaseMarkdown(c) {
+  const cached = state.cache.get(c.id);
+  if (cached?.md) return cached.md;
+
+  showStatus("Загружаю...");
+  const md = getBundledMarkdown(c.id);
+  if (!md) {
+    showStatus("Не удалось открыть страницу.", { kind: "error" });
+    throw new Error("Missing cases bundle");
+  }
+
+  state.cache.set(c.id, { md, html: null });
+  showStatus("");
+  return md;
+}
+
+async function renderCase(c) {
+  if (c.isDataSection) {
+    contentEl.innerHTML = renderDataSection();
+    return;
+  }
+
+  const cached = state.cache.get(c.id);
+  if (cached?.html) {
+    contentEl.innerHTML = cached.html;
+    return;
+  }
+
+  const md = await loadCaseMarkdown(c);
+  const html = marked.parse(md);
+  state.cache.set(c.id, { md, html });
+  contentEl.innerHTML = html;
+}
+
+async function selectCase(id, { updateHash = true } = {}) {
+  const c = getCaseById(id);
+  if (!c) return;
+
+  state.activeId = id;
+  if (updateHash) setHashId(id);
+  renderTabs();
+
+  try {
+    await renderCase(c);
+  } catch {
+    contentEl.innerHTML = "";
+  }
+}
+
+function handleHashChange() {
+  const id = getInitialId();
+  if (id && id !== state.activeId) {
+    selectCase(id, { updateHash: false });
+  }
+}
+
+renderTabs();
+selectCase(getInitialId());
+window.addEventListener("hashchange", handleHashChange);

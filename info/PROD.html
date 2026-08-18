@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)https://cases.pages.prodcontest.com/cases/#case=tmatch -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PROD</title>
+    <link rel="stylesheet" href="./PROD_files/styles.css">
+  <style>:is([id*='google_ads_iframe'],[id*='taboola-'],.taboolaHeight,.taboola-placeholder,#top-ad,#credential_picker_container,#credentials-picker-container,#credential_picker_iframe,[id*='google-one-tap-iframe'],#google-one-tap-popup-container,.google-one-tap__module,.google-one-tap-modal-div,#amp_floatingAdDiv,#ez-content-blocker-container) {display:none!important;min-height:0!important;height:0!important;}</style><style id="uw-video-styles">
+      video.uw-v-x3alm23 {
+        transform-origin: center center !important;
+        transform: var(--uw-transform) !important;
+      }
+    </style><style id="uw-global-css">.extraClassAspect { transform-origin: center center; will-change: transform; } .extraClassCrop { transform-origin: center center; will-change: transform; }</style></head>
+  <body>
+    <header class="header">
+      <div class="header__title">
+        <div class="brand">
+          <img class="brand__logo" src="./PROD_files/prod-logo.svg" alt="PROD">
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div id="tablist" class="tablist" role="tablist" aria-label="Разделы"><button type="button" class="tab" role="tab" id="tab-tmatch" aria-selected="true" aria-controls="panel-tmatch"><div class="tab__title">T‑Match — сервис знакомств на поведенческой совместимости</div></button><button type="button" class="tab" role="tab" id="tab-cashback" aria-selected="false" aria-controls="panel-cashback"><div class="tab__title">Кэшбэки — конструктор персонального кэшбэка</div></button><button type="button" class="tab" role="tab" id="tab-pvp_cards" aria-selected="false" aria-controls="panel-pvp_cards"><div class="tab__title">PvP-карточная игра в экосистеме банка</div></button><button type="button" class="tab" role="tab" id="tab-proto" aria-selected="false" aria-controls="panel-proto"><div class="tab__title">AI‑прототипирование: структурный UI-редактор</div></button><button type="button" class="tab" role="tab" id="tab-copilot" aria-selected="false" aria-controls="panel-copilot"><div class="tab__title">AI‑Copilot для платформ с API</div></button><button type="button" class="tab" role="tab" id="tab-pulse" aria-selected="false" aria-controls="panel-pulse"><div class="tab__title">Пульс — формат ежедневного финансового опыта</div></button><button type="button" class="tab" role="tab" id="tab-brandradar" aria-selected="false" aria-controls="panel-brandradar"><div class="tab__title">BrandRadar — мониторинг репутации бренда</div></button><button type="button" class="tab" role="tab" id="tab-data" aria-selected="false" aria-controls="panel-data"><div class="tab__title">Данные</div></button></div>
+      </aside>
+
+      <main class="main">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <article id="content" class="content"><h2>Контекст</h2>
+<p>Анкетные дейтинг-сервисы часто дают большое количество случайных и низкокачественных совпадений, из-за чего многие мэтчи не приводят к реальному общению.</p>
+<p>При этом внутри Т развивается направление нефинансового вовлечения: продукты выходят за рамки финтеха и решают повседневные пользовательские задачи. У Т есть большой объём данных о реальном образе жизни клиентов (транзакции, категории трат, места и сценарии досуга), которые можно использовать в агрегированном и безопасном виде для повышения качества мэтчинга.</p>
+<p>Кейс про продуктовую систему целиком: от первого показа до общения после совпадения, с обязательными механизмами безопасности и анти-абьюза. Оценивается не «красивый UI», а качество и устойчивость пути пользователя.</p>
+<h2>Цель</h2>
+<p>Собрать систему, которая:</p>
+<ul>
+<li>персонализирует рекомендации;</li>
+<li>объясняет совместимость без утечек чувствительных данных;</li>
+<li>структурирует путь от совпадения к встрече;</li>
+<li>помогает безопасно находить людей с похожим образом жизни;</li>
+<li>снижает нежелательные повторы и abuse.</li>
+</ul>
+<h2>Бизнес-ограничения (фиксированы)</h2>
+<ol>
+<li>Обязательный минимальный профиль + фото.</li>
+<li>Блок/жалоба обязательны и доступны в пользовательском потоке.</li>
+<li>Канал общения открывается только после совпадения (мэтча).</li>
+<li>Нежелательный повторный показ после отказа/блока запрещён (кроме явно заданного cooldown-правила).</li>
+<li>Все ключевые события фиксируются в аудит-логе.</li>
+<li>Мэтчинг опирается на поведенческие и транзакционные сигналы (в агрегированном виде), а не только на анкетные поля.</li>
+</ol>
+<h2>Полностью открытая зона</h2>
+<ul>
+<li>Формат знакомства: карточки, сценарии, комнаты, квесты.</li>
+<li>Формат прогрева контакта: сразу чат или многоступенчатый trust-flow.</li>
+<li>Формат выдачи: фиксированный или динамический дневной набор.</li>
+<li>Социальные режимы: 1:1 и/или групповые активности.</li>
+</ul>
+<h2>Проверяемый E2E-маршрут</h2>
+<ol>
+<li>Онбординг и профиль.</li>
+<li>Получение персональной выдачи в выбранном формате.</li>
+<li>Действия пользователя (интерес/пропуск/скрыть/иное).</li>
+<li>Демонстрация объяснений.</li>
+<li>Совпадение (мэтч) -&gt; открытие канала общения.</li>
+<li>Завершение/блок/репорт.</li>
+<li>Проверка запрета нежелательного повтора.</li>
+</ol>
+<h2>UI (front/mobile)</h2>
+<ul>
+<li>Экраны: онбординг, выдача, объяснение, канал общения, безопасность.</li>
+<li>Состояния: пустая выдача, ошибки фото, базовый режим объяснений.</li>
+<li>Важно показать, что ключевые действия безопасности доступны прямо в пользовательском потоке.</li>
+</ul>
+<h2>Backend</h2>
+<ul>
+<li>API: <code>auth/profile</code>, <code>recommendations</code>, <code>interactions</code>, <code>matches</code>, <code>conversations</code>, <code>blocks/reports</code>, <code>audit</code>.</li>
+<li>Сервер хранит истинный статус контакта и управляет правилом повторного показа.</li>
+<li>Блокировки, жалобы и закрытие контакта должны консистентно отражаться во всех пользовательских сценариях.</li>
+</ul>
+<h2>ML</h2>
+<ul>
+<li>Модель использует поведенческие и транзакционные сигналы для ранжирования кандидатов.</li>
+<li>Модель должна не только подбирать рекомендации, но и давать безопасное объяснение совместимости без утечки чувствительных данных.</li>
+<li>Минимум по качеству: показать, как оценивается качество совпадений и как проверяется приватность объяснений.</li>
+</ul>
+<h2>Что важно при оценке</h2>
+<ul>
+<li>Качество и объяснимость совпадений;</li>
+<li>Приватность и anti-abuse;</li>
+<li>Целостность состояния контактов;</li>
+<li>Измеримость продуктовых гипотез удержания.</li>
+</ul>
+</article>
+      </main>
+    </div>
+
+    <script src="./PROD_files/marked.min.js.загрузка"></script>
+    <script src="./PROD_files/data_section.js.загрузка"></script>
+    <script src="./PROD_files/cases.bundle.js.загрузка"></script>
+    <script src="./PROD_files/app.js.загрузка"></script>
+  
+
+<deepl-input-controller translate="no"><template shadowrootmode="open"><link rel="stylesheet" href="chrome-extension://fancfknaplihpclbhbpclnmmjcjanbaf/build/content.css"><div dir="ltr" style="visibility: initial !important;"><div class="dl-input-translation-container svelte-95aucy"><div></div></div></div></template></deepl-input-controller></body></html>
