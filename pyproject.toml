@@ -1,0 +1,13 @@
+[project]
+name = "t-cashback-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.3.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.5",
+    "pandas-stubs~=3.0.5",
+    "pycryptodome>=3.23.0",
+]
