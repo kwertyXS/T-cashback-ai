@@ -10,4 +10,13 @@ dependencies = [
     "pandas>=3.0.5",
     "pandas-stubs~=3.0.5",
     "pycryptodome>=3.23.0",
+    "scikit-learn>=1.9.0",
+    "torch>=2.13.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "jupyter>=1.1.1",
+    "nbconvert>=7.17.1",
 ]

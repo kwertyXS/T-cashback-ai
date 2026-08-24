@@ -233,3 +233,7 @@ dano_preprocessed.csv
 dano_unique_offers.csv
 cb_preprocessed.csv
 cb_category_mapping.json
+
+# Обученные модели и выполненные копии ноутбуков
+models/
+*_executed.ipynb
