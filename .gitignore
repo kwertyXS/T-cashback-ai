@@ -237,3 +237,4 @@ cb_category_mapping.json
 # Обученные модели и выполненные копии ноутбуков
 models/
 *_executed.ipynb
+cache.npz
